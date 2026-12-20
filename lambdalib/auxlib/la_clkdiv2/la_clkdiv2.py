@@ -1,7 +1,7 @@
 from lambdalib.lambdalib import Lambda
 from siliconcompiler import Design
 from lambdalib.stdlib import Inv
-from lambdalib.stdlib import Dffrq
+from lambdalib.auxlib.la_clkdffrq.la_clkdffrq import Clkdffrq
 
 
 class Clkdiv2(Lambda):
@@ -10,7 +10,7 @@ class Clkdiv2(Lambda):
         super().__init__(name, __file__)
 
         # dependencies
-        deps = [Inv(), Dffrq()]
+        deps = [Inv(), Clkdffrq()]
         with self.active_fileset('rtl'):
             for item in deps:
                 self.add_depfileset(item)
