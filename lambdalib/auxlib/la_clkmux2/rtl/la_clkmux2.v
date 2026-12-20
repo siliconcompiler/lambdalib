@@ -22,9 +22,16 @@ module la_clkmux2 #(parameter PROP = "DEFAULT" // cell property
    initial
      $display("WARNING: Reduced order verilator safe model used for la_clkmux2.");
 
+   // The register is in the clock path, so it is updated with a blocking
+   // assignment: a nonblocking update would make out change after every
+   // register on clk0/clk1 had already updated in the same time step, and
+   // logic on out would sample their new values (a race in simulation
+   // only). Never use a nonblocking assignment in a clock path; see
+   // la_clkdffrq and C. Cummings, SNUG Boston 2002,
+   // sunburst-design.com/papers/CummingsSNUG2002Boston_NBAwithDelays.pdf
    reg out_reg;
    always @(posedge clk0 or negedge clk0 or posedge clk1 or negedge clk1)
-     out_reg <= sel ? clk1 : clk0;
+     out_reg = sel ? clk1 : clk0;
    assign out = out_reg;
 `else
    // local wires

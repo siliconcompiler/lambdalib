@@ -16,13 +16,14 @@ module la_clkdiv2 #(parameter PROP = "DEFAULT" // cell property
    wire clknext;
    wire clkinbar;
 
-   // 50% duty cycle divide by 2 johnson counter
+   // 50% duty cycle divide by 2 johnson counter. Both flops drive clocks,
+   // so they are la_clkdffrq (blocking clock model, see that cell).
    la_inv iinvfb (.a(clk), .z(clknext));
 
-   la_dffrq idff (.clk(clkin),
-                  .nreset(nreset),
-                  .d(clknext),
-                  .q(clk));
+   la_clkdffrq idff (.clk(clkin),
+                     .nreset(nreset),
+                     .d(clknext),
+                     .q(clk));
 
 
    // We sample the "Master" clock (clk) using the falling edge.
@@ -32,9 +33,9 @@ module la_clkdiv2 #(parameter PROP = "DEFAULT" // cell property
 
    la_inv iinvclkin (.a(clkin), .z(clkinbar));
 
-   la_dffrq idff90 (.clk(clkinbar),
-                    .nreset(nreset),
-                    .d(clk),
-                    .q(clk90));
+   la_clkdffrq idff90 (.clk(clkinbar),
+                       .nreset(nreset),
+                       .d(clk),
+                       .q(clk90));
 
 endmodule
